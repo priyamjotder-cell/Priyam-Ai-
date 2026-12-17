@@ -1,0 +1,92 @@
+
+package com.priyam.aiassistant
+
+import android.content.Intent
+import android.net.Uri
+import android.speech.tts.TextToSpeech
+import java.util.Locale
+
+class PriyamAI {
+
+    fun executeCommand(command: String) {
+        val text = command.lowercase(Locale.ROOT)
+
+        when {
+            "youtube" in text || "ইউটিউব" in text ->
+                openApp("com.google.android.youtube",
+                    "https://youtube.com")
+
+            "facebook" in text || "ফেসবুক" in text ->
+                openApp("com.facebook.katana",
+                    "https://facebook.com")
+
+            "whatsapp" in text || "হোয়াটসঅ্যাপ" in text ->
+                openApp("com.whatsapp",
+                    "https://whatsapp.com")
+
+            "search" in text || "সার্চ" in text ->
+                searchGoogle(command)
+        }
+    }
+
+fun showTypingAnimation(status: TextView) {
+    status.text = "PRIYAM AI is typing..."
+}
+
+fun showSearchingAnimation(status: TextView) {
+    status.text = "🔎 Searching..."
+}
+
+fun showListeningAnimation(status: TextView) {
+    status.text = "🎙 Listening..."
+}
+
+fun showReadyAnimation(status: TextView) {
+    status.text = "✨ PRIYAM AI Ready"
+}
+
+    private fun openApp(packageName: String, url: String) {
+        // MainActivity থেকে packageManager ও startActivity ব্যবহার করতে হবে
+    }
+
+    private fun searchGoogle(query: String) {
+        // Google Search Intent এখানে যুক্ত করতে হবে
+    }
+}
+
+data class VoiceSettings(
+    val language: String = "bn-BD",
+    val speechRate: Float = 1.0f,
+    val pitch: Float = 1.0f,
+    val voiceName: String = "Default"
+)
+
+fun setVoiceSettings(
+    tts: TextToSpeech,
+    rate: Float,
+    pitch: Float
+) {
+    tts.setSpeechRate(rate)
+    tts.setPitch(pitch)
+}
+
+package com.priyam.aiassistant
+
+import android.animation.ValueAnimator
+import android.view.animation.LinearInterpolator
+import android.widget.ImageView
+
+fun startReactorAnimation(reactor: ImageView) {
+
+    val animator = ValueAnimator.ofFloat(0f, 360f)
+
+    animator.duration = 12000L
+    animator.repeatCount = ValueAnimator.INFINITE
+    animator.interpolator = LinearInterpolator()
+
+    animator.addUpdateListener {
+        reactor.rotation = it.animatedValue as Float
+    }
+
+    animator.start()
+}
